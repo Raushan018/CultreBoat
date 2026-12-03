@@ -57,7 +57,7 @@ function App() {
       ],
       "/contact": [
         "Start a project",
-        "Prepare a project enquiry for Studio Current.",
+        "Prepare a project enquiry for CultreBoat.",
       ],
     };
     const [title, desc] = p

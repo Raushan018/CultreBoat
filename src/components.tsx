@@ -23,7 +23,7 @@ export function Photo({
         role="img"
         aria-label={asset?.alt || "Editorial image"}
       >
-        Studio Current
+        CultreBoat
       </span>
     );
   const fullWidth = id === "fashion" ? 1122 : 1536;

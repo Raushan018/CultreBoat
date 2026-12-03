@@ -1,4 +1,4 @@
-# Studio Current
+# CultreBoat
 
 An editable creative studio portfolio built with React, TypeScript, Vite, React Router, Motion, Lucide and CSS Modules.
 

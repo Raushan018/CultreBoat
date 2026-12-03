@@ -158,7 +158,7 @@ export default function Home() {
       aria-labelledby="galleryTitle"
     >
       <h1 id="galleryTitle" className={s.visuallyHidden}>
-        Studio Current fashion stories
+        CultreBoat fashion stories
       </h1>
       <div className={s.galleryStage}>
         <div className={s.galleryColumns} ref={gallery}>

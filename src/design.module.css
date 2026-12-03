@@ -1,0 +1,92 @@
+.page { --accent-color: var(--coral); background: var(--blue); color: #f7f5f0; overflow: clip; }
+.page em { font-family: var(--accent); font-weight: 400; color: var(--coral); }
+.eyebrow { font-size: .875rem; font-weight: 600; text-transform: uppercase; letter-spacing: var(--label-tracking); }
+.hero { max-width: 1600px; margin: auto; display: grid; grid-template-columns: 1fr 1.12fr; align-items: center; gap: 2%; padding: 42px 5.5% 66px; min-height: 680px; }
+.heroCopy { position: relative; z-index: 2; }
+.hero h1 { font-size: var(--headline-size); line-height: .9; margin: 28px 0; }
+.collage { position: relative; height: 550px; isolation: isolate; }
+.collage figure { position: absolute; box-shadow: 0 15px 30px #09243350; overflow: hidden; }
+.collageEditorial { width: 67%; height: 46%; left: 1%; top: 5%; transform: rotate(-9deg); border: 7px solid #f1eee8; z-index: 1; }
+.collageEditorial img { object-position: 60% center; }
+.collageEditorial figcaption { position: absolute; left: 12px; bottom: 10px; font: italic 1.5rem Georgia, serif; color: white; text-shadow: 0 1px 5px #000; }
+.collageFashion { width: 49%; height: 66%; right: 0; top: 19%; transform: rotate(8deg); z-index: 2; border: 7px solid #f1eee8; }
+.collageFashion figcaption { position: absolute; top: 18px; left: 16px; font: 700 clamp(2rem, 3.6vw, 4rem)/.95 var(--display); color: #fff8e9; letter-spacing: -.02em; }
+.collageFashion i { font-family: Georgia, serif; font-weight: 400; }
+.collageIdentity { width: 62%; height: 47%; top: 48%; left: 4%; transform: rotate(-4deg); z-index: 3; border: 6px solid #f1eee8; }
+.collageIdentity img { object-fit: cover; }
+.stamp { position: absolute; right: -2%; top: 0; width: 136px; height: 136px; border-radius: 50%; background: #ffb8a6; color: #213f51; z-index: 4; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: .875rem; line-height: 1.4; transform: rotate(12deg); }
+.stamp em { color: #213f51; font-size: 1.2rem; }
+.stamp span { font-size: 2rem; line-height: 1.1; }
+.collageNote { position: absolute; bottom: -20px; right: 0; font: italic 1.1rem Georgia, serif; color: #e7d2bf; }
+.disciplines { border-block: 1px solid #ffffff30; padding: 22px 20px; }
+.disciplines p { max-width: none; display: flex; align-items: center; justify-content: center; gap: clamp(12px, 2vw, 34px); font-size: clamp(.875rem, 1.35vw, 1.2rem); white-space: nowrap; }
+.disciplines span { color: #ffb8a6; font-size: 1.5rem; }
+.collection { max-width: 1540px; margin: auto; padding: 94px 5.5% 100px; scroll-margin-top: 115px; }
+.collectionHeading { display: flex; justify-content: space-between; gap: 40px; align-items: flex-end; }
+.collectionHeading h2 { font-size: clamp(3rem, 4.8vw, 5.25rem); line-height: .95; margin-top: 22px; }
+.collectionHeading h2 em { font-size: .9em; }
+.collectionHeading > p { max-width: 36ch; color: #e0e5e6; line-height: 1.8; padding-bottom: 4px; }
+.collectionHeading > p span { display: block; font-size: .875rem; color: #b9cbd4; margin-top: 15px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 46px; }
+.filters button { border: 1px solid #ffffff50; background: transparent; padding: 10px 19px; min-height: 44px; border-radius: 99px; font-size: .875rem; }
+.filters button:hover { border-color: #ffb8a6; }
+.filters button[aria-pressed="true"] { background: #ffb8a6; border-color: #ffb8a6; color: #213f51; }
+.resultCount { color: #b9cbd4; font-size: .875rem; margin: 18px 0 28px; }
+.workGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px 30px; align-items: start; }
+.workCard:nth-child(even) { margin-top: 68px; }
+.artwork { position: relative; aspect-ratio: 1.18; overflow: hidden; background: #dbcfdc; }
+.artwork img { transition: transform .6s; }
+.workCard:hover .artwork img { transform: scale(1.035); }
+.conceptTag { position: absolute; left: 16px; bottom: 16px; padding: 6px 12px; font-size: .8125rem; background: #f8f4ed; color: #213f51; border-radius: 99px; }
+.artHeadline { position: absolute; inset: 22px auto auto 24px; white-space: pre-line; font: 700 clamp(2.5rem, 5.5vw, 6rem)/.92 var(--display); letter-spacing: -.02em; color: #fff9ee; }
+.fashion img { object-position: center 35%; }
+.citrus .artHeadline { inset: 25px 25px auto auto; color: #fffbe8; text-align: right; font-family: Georgia, serif; font-style: italic; font-size: clamp(2.5rem, 4.5vw, 5rem); }
+.cardMeta { display: flex; justify-content: space-between; gap: 15px; margin: 18px 0 10px; font-size: .8125rem; text-transform: uppercase; letter-spacing: .08em; color: #ffc2b0; }
+.cardMeta span { color: #b9cbd4; text-transform: none; letter-spacing: 0; }
+.workCard h3 { font-size: clamp(1.75rem, 2.6vw, 2.75rem); }
+.cardText { font-size: 1rem; color: #cbd8df; margin-top: 10px; line-height: 1.7; max-width: 45ch; }
+.logoSection { padding: 20px 0; }
+.logoViewport { overflow: hidden; width: 100%; }
+.logoTrack { display: flex; width: max-content; animation: logoScroll 55s linear infinite; will-change: transform; }
+.logoGroup { display: flex; flex-shrink: 0; gap: 30px; padding: 0 30px 0 0; margin: 0; list-style: none; }
+.logoCard { flex: 0 0 184px; width: 184px; height: 186px; overflow: hidden; border-radius: 4px; background: white; }
+.logoCard img { object-fit: contain; }
+.logoViewport:hover .logoTrack, .logoViewport:focus-within .logoTrack { animation-play-state: paused; }
+@keyframes logoScroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .logoTrack { animation: none; will-change: auto; } .logoViewport { overflow-x: auto; } .logoGroup[aria-hidden="true"] { display: none; } }
+.footer { padding: 25px 5.5%; }
+.footerLine { display: flex; justify-content: space-between; gap: 20px; padding-top: 24px; border-top: 1px solid #ffffff30; font-size: .875rem; color: #cbd8df; }
+.footerLine > a:first-child { font-size: 1.125rem; font-weight: 600; color: #f5f3ec; }
+.page :focus-visible { outline-color: #ffcf70; }
+@media (min-width: 1600px) { .hero { min-height: 760px; } .collage { height: 620px; } }
+@media (max-width: 1000px) { .hero { grid-template-columns: 1fr 1fr; min-height: 610px; } .collage { height: 460px; } .stamp { width: 110px; height: 110px; } .collectionHeading { gap: 25px; } .collectionHeading > p { max-width: 30ch; } .cardMeta span { display: none; } }
+@media (max-width: 760px) {
+  .hero { display: flex; flex-direction: column; align-items: stretch; padding: 25px 6% 52px; gap: 30px; }
+  .hero h1 { font-size: clamp(4rem, 15vw, 6.5rem); margin: 22px 0; }
+  .collage { height: clamp(340px, 99vw, 550px); width: 100%; max-width: 550px; margin: 0 auto; }
+  .collageFashion figcaption { font-size: clamp(2.2rem, 8vw, 4rem); }
+  .stamp { width: 105px; height: 105px; font-size: .8125rem; }
+  .disciplines { overflow: hidden; padding: 20px 6%; }
+  .disciplines p { flex-wrap: wrap; white-space: normal; gap: 8px 14px; font-size: .875rem; line-height: 1.5; }
+  .disciplines span { font-size: 1rem; }
+  .collection { padding: 60px 6%; scroll-margin-top: 155px; }
+  .collectionHeading { display: block; }
+  .collectionHeading h2 { font-size: clamp(2.75rem, 10vw, 4.5rem); margin-top: 16px; }
+  .collectionHeading > p { margin-top: 25px; max-width: 40ch; }
+  .filters { margin-top: 30px; gap: 8px; }
+  .filters button { padding: 9px 14px; }
+  .workGrid { gap: 36px 14px; }
+  .workCard:nth-child(even) { margin-top: 35px; }
+  .cardMeta { font-size: .75rem; letter-spacing: .04em; }
+  .workCard h3 { font-size: 1.75rem; }
+  .cardText { font-size: .9375rem; }
+  .conceptTag { font-size: .75rem; left: 8px; bottom: 8px; padding: 4px 8px; }
+  .artHeadline { inset: 14px auto auto 14px; font-size: 2.5rem; }
+  .citrus .artHeadline { font-size: 1.8rem; inset: 14px 12px auto auto; }
+  .logoCard { flex-basis: 146px; width: 146px; height: 148px; }
+  .logoGroup { gap: 20px; padding-right: 20px; }
+  .footer { padding: 25px 6%; }
+  .footerLine { flex-wrap: wrap; align-items: center; }
+  .footerLine > span { order: 3; flex-basis: 100%; text-align: left; }
+}
+@media (max-width: 480px) { .workGrid { grid-template-columns: 1fr; gap: 38px; } .workCard:nth-child(even) { margin-top: 0; } .workCard h3 { font-size: 2rem; } .cardMeta { font-size: .8125rem; } .artHeadline { font-size: 3.6rem; } .citrus .artHeadline { font-size: 2.8rem; } }

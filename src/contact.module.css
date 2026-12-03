@@ -1,0 +1,41 @@
+.page {
+  width: min(100%, 1360px);
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 60px) var(--pad) clamp(48px, 6vw, 90px);
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 96px);
+}
+.sketch {
+  width: 100%;
+  height: clamp(340px, 39vw, 540px);
+  object-fit: contain;
+}
+.links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 16px; }
+.links a, .direct { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.form { padding-top: 4px; min-width: 0; }
+.form h1 { font-size: clamp(4rem, 6.5vw, 7.5rem); line-height: .9; }
+.form h1 em { font-size: 1.05em; }
+.intro { margin: 12px 0 24px; max-width: 48ch; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.field { min-width: 0; }
+.field:last-child { grid-column: 1 / -1; }
+.field label { display: block; margin-bottom: 6px; font-weight: 600; }
+.field input, .field select, .field textarea, .brief {
+  width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #889799;
+  border-radius: 3px; background: #fff; color: var(--ink);
+}
+.field textarea, .brief { resize: vertical; display: block; }
+.field [aria-invalid="true"] { border-color: #99352b; }
+.field small { color: #893126; }
+.action { margin-top: 20px; border-radius: 100px; }
+.status:not(:empty) { margin-top: 16px; }
+.preview { margin-top: 20px; }
+.preview label { display: block; font-weight: 600; margin-bottom: 6px; }
+.copy { margin: 12px 16px 6px 0; padding: 8px 18px; min-height: 44px; border-radius: 99px; border: 1px solid currentColor; color: var(--ink); background: transparent; }
+@media (max-width: 760px) {
+  .page { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .sketch { height: clamp(190px, 54vw, 280px); }
+}
+@media (max-width: 500px) { .grid { grid-template-columns: 1fr; gap: 16px; } }

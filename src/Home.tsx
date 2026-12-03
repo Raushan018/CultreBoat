@@ -1,0 +1,227 @@
+import { useRef } from "react";
+import { WaterSurface } from "./WaterSurface";
+import s from "./site.module.css";
+
+type GalleryPhoto = {
+  src: string;
+  alt: string;
+};
+
+type GalleryColumn = {
+  direction: "up" | "down";
+  photos: GalleryPhoto[];
+};
+
+const galleryColumns: GalleryColumn[] = [
+  {
+    direction: "up",
+    photos: [
+      {
+        src: "/images/home-gallery/01-wedding-couple.webp",
+        alt: "Couple in embroidered wedding attire",
+      },
+      {
+        src: "/images/home-gallery/03-gold-candle.webp",
+        alt: "Model in a gold outfit beside a candle",
+      },
+      {
+        src: "/images/home-gallery/02-red-editorial.webp",
+        alt: "Model in an embroidered red ensemble",
+      },
+      {
+        src: "/images/home-gallery/04-couture-duo.webp",
+        alt: "Two models in colorful couture",
+      },
+      {
+        src: "/images/home-gallery/05-lilac-editorial.webp",
+        alt: "Model in a lilac embroidered outfit",
+      },
+      {
+        src: "/images/home-gallery/06-colorful-sari.webp",
+        alt: "Model wearing a colorful sari",
+      },
+      {
+        src: "/images/home-gallery/07-yellow-runway.webp",
+        alt: "Model in a dramatic yellow runway gown",
+      },
+      {
+        src: "/images/home-gallery/08-red-bridal.webp",
+        alt: "Bride in an ornate red outfit",
+      },
+      {
+        src: "/images/home-gallery/09-patterned-editorial.webp",
+        alt: "Model in a colorful patterned outfit",
+      },
+      {
+        src: "/images/home-gallery/10-yellow-atelier.webp",
+        alt: "Model in a yellow traditional outfit",
+      },
+    ],
+  },
+  {
+    direction: "down",
+    photos: [
+      {
+        src: "/images/home-gallery/alireza-heidarpour-sZ0uLvyCk30.webp",
+        alt: "Two models backstage at a fashion show",
+      },
+      {
+        src: "/images/home-gallery/anil-sharma-CWtDdYAIKTI.webp",
+        alt: "Model in a red sari",
+      },
+      {
+        src: "/images/home-gallery/ardy-arjun-Zpe6JoNMrYA.webp",
+        alt: "Model in a gold outfit seated beside pottery",
+      },
+      {
+        src: "/images/home-gallery/ayuba-enesi-2Fc-fibexCQ.webp",
+        alt: "Model in a dark green sculptural outfit and headwrap",
+      },
+      {
+        src: "/images/home-gallery/ben-iwara-X3wxNbZoGJY.webp",
+        alt: "Model walking a fashion runway",
+      },
+      {
+        src: "/images/home-gallery/bulbul-ahmed-60xSSwxiyao.webp",
+        alt: "Bride seated in a richly embroidered red outfit",
+      },
+      {
+        src: "/images/home-gallery/bulbul-ahmed-arn2mcDxcEk.webp",
+        alt: "Model in red and gold bridal wear",
+      },
+      {
+        src: "/images/home-gallery/bulbul-ahmed-DL6MydBhlTQ.webp",
+        alt: "Model wearing a gold runway outfit",
+      },
+      {
+        src: "/images/home-gallery/bulbul-ahmed-veDdaaFNPZk.webp",
+        alt: "Model in red embroidered attire",
+      },
+      {
+        src: "/images/home-gallery/bulbul-ahmed-y8mfPjLMHxE.webp",
+        alt: "Model wearing a bright pink sari",
+      },
+    ],
+  },
+  {
+    direction: "up",
+    photos: [
+      {
+        src: "/images/home-gallery/chalo-garcia-ToyiUZyCFaY.webp",
+        alt: "Models walking together on a fashion runway",
+      },
+      {
+        src: "/images/home-gallery/corina-rainer-M6MjpfcKsxQ.webp",
+        alt: "Close-up of shimmering purple fabric",
+      },
+      {
+        src: "/images/home-gallery/danish-aziz-tMZBh9VBSzA.webp",
+        alt: "Model in a vivid patterned streetwear look",
+      },
+      {
+        src: "/images/home-gallery/duane-mendes-k49kD3YXOsc.webp",
+        alt: "Model in an ivory gown on a runway",
+      },
+      {
+        src: "/images/home-gallery/great-yuva-b9HTyRVWRXE.webp",
+        alt: "Model walking beneath purple runway lights",
+      },
+      {
+        src: "/images/home-gallery/haberdoedas-balqOW3lHXc.webp",
+        alt: "Close-up of richly patterned blue fabric",
+      },
+      {
+        src: "/images/home-gallery/harsh-gupta-2DZmm6QKFQE.webp",
+        alt: "Bride in red embroidered attire outdoors",
+      },
+      {
+        src: "/images/home-gallery/ikshana-productions-x-rCtoLRC8c.webp",
+        alt: "Three models in flowing neutral gowns",
+      },
+      {
+        src: "/images/home-gallery/naganath-chiluveru-Uzl-KYPAH44.webp",
+        alt: "Model in a red bridal runway ensemble",
+      },
+      {
+        src: "/images/home-gallery/nhi-ly-yk6vaqah338.webp",
+        alt: "Colorful fashion displayed on store mannequins",
+      },
+    ],
+  },
+];
+
+export default function Home() {
+  const gallery = useRef<HTMLDivElement>(null);
+  return (
+    <section
+      className={s.galleryHome}
+      aria-labelledby="galleryTitle"
+    >
+      <h1 id="galleryTitle" className={s.visuallyHidden}>
+        Studio Current fashion stories
+      </h1>
+      <div className={s.galleryStage}>
+        <div className={s.galleryColumns} ref={gallery}>
+          <WaterSurface gallery={gallery} />
+          {galleryColumns.map((column, columnIndex) => (
+            <div
+              key={column.direction + columnIndex}
+              className={s.galleryColumn}
+              data-gallery-column={column.direction}
+              role="group"
+              aria-label={`Image column moving ${column.direction} with 10 photos`}
+            >
+              <div
+                className={s.galleryTrack}
+                data-gallery-track={column.direction}
+              >
+                {[0, 1].map((runIndex) => (
+                  <div
+                    className={s.galleryRun}
+                    key={runIndex}
+                    aria-hidden={runIndex === 1}
+                  >
+                    {column.photos.map((photo, photoIndex) => (
+                      <figure className={s.galleryImage} key={photo.src}>
+                        <img
+                          src={photo.src}
+                          alt={runIndex === 0 ? photo.alt : ""}
+                          data-gallery-image={photo.src}
+                          loading="eager"
+                          fetchPriority={
+                            runIndex === 0 && photoIndex === 0
+                              ? "high"
+                              : "auto"
+                          }
+                          decoding="async"
+                        />
+                      </figure>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+          {["design", "pr"].map((label) => (
+            <div
+              key={label}
+              className={s.galleryGapLabel}
+              data-gallery-gap-label={label}
+              aria-hidden="true"
+            >
+              <div className={s.galleryLabelTrack}>
+                {[0, 1].map((run) => (
+                  <span className={s.galleryLabelRun} key={run}>
+                    {Array.from("DESIGN · PR · SOCIAL · ").map((character, index) => (
+                      <span key={index}>{character === " " ? "\u00a0" : character}</span>
+                    ))}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

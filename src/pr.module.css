@@ -1,0 +1,120 @@
+.page {
+  --accent-color: var(--coral);
+  --pr-blue: var(--blue);
+  color: white;
+  background: var(--pr-blue);
+  min-height: 100vh;
+}
+.page :focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.portfolioHeading { min-height: 146px; display: grid; place-items: center; padding: 24px 250px; }
+.page .portfolioHeading h2 { font: 700 3.5rem/.95 var(--display); letter-spacing: -.025em; }
+.portfolio { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.portfolio figure { aspect-ratio: 555 / 694; overflow: hidden; }
+.portfolio img { width: 100%; height: 100%; object-fit: cover; }
+.consultancyHeading { min-height: 136px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 22px 240px; text-align: center; }
+.page h2 { font: 700 clamp(2.5rem, 4vw, 4.5rem)/.95 var(--display); letter-spacing: -.025em; }
+.consultancyHeading p { font: italic 400 1.75rem/1.15 var(--accent); color: var(--coral); letter-spacing: -.055em; }
+.sectionHeading { text-align: center; padding: 24px 20px 16px; min-height: 78px; display: grid; place-items: center; }
+.track { display: flex; width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; overflow-anchor: none; scrollbar-width: none; border-block: 30px solid white; }
+.track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 calc(100% / 6); min-width: 0; aspect-ratio: 555 / 694; scroll-snap-align: start; background: white; }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+.pressTrack .slide { aspect-ratio: auto; height: clamp(240px, 21.4vw, 480px); width: auto; }
+.pressTrack img { object-fit: contain; }
+.pagination { min-height: 66px; display: flex; align-items: center; justify-content: center; gap: 0; padding: 10px 16px 0; }
+.pagination button { width: 20px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; transition: width .2s; }
+.pagination span { width: 10px; height: 10px; display: block; border-radius: 99px; background: #ffffff70; }
+.pagination .activeDot { width: 50px; }
+.activeDot span { width: 40px; background: white; }
+.pagination .pauseButton { width: 44px; margin-left: 6px; color: white; font-size: 18px; }
+.page section[id] { scroll-margin-top: 100px; }
+@media (max-width: 1000px) {
+  .portfolioHeading { padding-inline: 180px; }
+  .consultancyHeading { padding-inline: 30px; }
+  .slide { flex-basis: 25%; }
+}
+@media (max-width: 600px) {
+  .portfolioHeading { min-height: 132px; padding: 76px 16px 22px; }
+  .page .portfolioHeading h2 { font-size: 36px; }
+  .portfolio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .consultancyHeading { min-height: 132px; padding: 25px 16px; }
+  .page h2 { font-size: 2rem; letter-spacing: -.025em; }
+  .consultancyHeading p { font-size: 20px; }
+  .track { border-block-width: 16px; }
+  .slide { flex-basis: 50%; }
+  .pressTrack .slide { height: 270px; flex-basis: 70%; }
+  .sectionHeading { min-height: 76px; padding: 16px; }
+  .pagination { min-height: 58px; padding-top: 6px; }
+  .pagination button { width: 22px; }
+  .pagination span { width: 8px; height: 8px; }
+  .pagination .activeDot { width: 36px; }
+  .activeDot span { width: 28px; }
+}
+
+.intro {
+  position: relative;
+  overflow: hidden;
+  padding: 24px clamp(24px, 6vw, 110px) 0;
+  background: var(--pr-blue);
+}
+.introTopline, .introClosing { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.introTopline { padding-bottom: 20px; border-bottom: 1px solid #ffffff38; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; }
+.introTopline p:first-child::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 12px 2px 0; background: var(--coral); }
+.introComposition { position: relative; display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: 6%; max-width: 1500px; margin: 0 auto; padding: 58px 0 68px; }
+.introCopy { position: relative; z-index: 2; }
+.eyebrow { margin-bottom: 23px; font-size: .875rem; font-weight: 600; letter-spacing: var(--label-tracking); text-transform: uppercase; color: #e0e5e9; }
+.intro h1 { margin: 0; font: 700 clamp(7rem, 12vw, 13rem)/.9 var(--display); letter-spacing: -.025em; }
+.introTagline { margin-top: 16px; font: italic 400 clamp(1.5rem, 2.5vw, 2.25rem)/1.3 var(--accent); color: var(--coral); }
+.introText { max-width: 420px; margin-top: 30px; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.7; font-weight: 300; color: #ecedf1; }
+.exploreLink { display: inline-block; margin-top: 26px; padding-block: 7px; border-bottom: 1px solid var(--coral); font-size: 15px; transition: color .2s; }
+.exploreLink:hover { color: var(--coral); }
+.introFootnote { margin-top: 35px; font-size: 12px; letter-spacing: .06em; color: #d2dbe1; }
+.introFootnote span { color: var(--coral); margin-inline: 8px; }
+.fashionCollage { position: relative; width: 100%; height: clamp(390px, 39vw, 610px); }
+.heroPhoto { position: absolute; top: 0; right: 5%; width: 70%; height: 88%; transform: rotate(5deg); box-shadow: 0 24px 54px #0b1c3055; }
+.heroPhoto img { object-position: 50% 22%; }
+.heroPhoto figcaption { position: absolute; bottom: 0; inset-inline: 0; padding: 35px 16px 14px; background: linear-gradient(transparent, #1b1824b3); font-size: 11px; letter-spacing: 1px; }
+.detailPhoto { position: absolute; left: 0; bottom: 0; width: 43%; height: 60%; border: 6px solid #f6f1eb; transform: rotate(-9deg); box-shadow: 0 18px 40px #0b1c3066; animation: editorialFloat 9s ease-in-out infinite; }
+.detailPhoto img { object-position: center top; }
+.photoOutline { position: absolute; top: -12px; right: 0; width: 73%; height: 91%; border: 1px dashed #ffffff50; transform: rotate(-3deg); }
+.editorialNote { position: absolute; bottom: 0; right: -1%; transform: rotate(-7deg); font: italic 23px/1.1 Georgia, serif; }
+.editorialNote em { color: var(--coral); }
+.collageLabel { position: absolute; left: -15px; top: 13%; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #d7e1e7; }
+.introClosing { padding: 20px 0; border-top: 1px solid #ffffff38; font-size: 12px; letter-spacing: .08em; color: #d7e1e7; }
+@keyframes editorialFloat { 0%, 100% { transform: translateY(0) rotate(-9deg); } 50% { transform: translateY(-10px) rotate(-7deg); } }
+@media (min-width: 1600px) { .introComposition { gap: 10%; } }
+@media (max-width: 760px) {
+  .introComposition { grid-template-columns: 1fr 1fr; gap: 26px; padding-block: 42px 50px; }
+  .intro h1 { font-size: clamp(6rem, 12vw, 9rem); }
+  .eyebrow { font-size: .875rem; line-height: 1.7; letter-spacing: var(--label-tracking); }
+  .introTopline { font-size: 10px; letter-spacing: 1.5px; }
+  .fashionCollage { height: 370px; }
+  .heroPhoto { right: 0; width: 85%; }
+  .detailPhoto { left: -12px; width: 52%; height: 52%; }
+  .editorialNote { font-size: 19px; bottom: -20px; }
+  .collageLabel { display: none; }
+  .introFootnote { line-height: 1.8; }
+}
+@media (max-width: 600px) {
+  .portfolioHeading { min-height: 110px; padding: 26px 16px; }
+  .intro { padding: 16px 24px 0; }
+  .introTopline { align-items: start; font-size: 10px; letter-spacing: 1px; }
+  .introTopline p:last-child { text-align: right; max-width: 130px; }
+  .introComposition { grid-template-columns: 1fr; gap: 42px; padding-top: 34px; }
+  .intro h1 { font-size: clamp(6rem, 24vw, 9rem); }
+  .introText { margin-top: 24px; max-width: 38ch; }
+  .introFootnote { margin-top: 24px; }
+  .fashionCollage { height: 410px; max-width: 360px; margin: 0 auto; }
+  .heroPhoto { width: 73%; right: 4%; }
+  .detailPhoto { left: 0; width: 45%; height: 59%; }
+  .editorialNote { bottom: 0; }
+  .introClosing { align-items: start; font-size: 10px; line-height: 1.7; }
+  .introClosing span { max-width: 48%; }
+  .introClosing span:last-child { text-align: right; }
+}
+
+.collageOrbit { position: absolute; left: 21%; top: 0; width: 47%; height: 100%; color: var(--coral); pointer-events: none; }
+.collageOrbit ellipse { stroke: currentColor; stroke-width: 1.4; opacity: .6; }
+.spotlightPhoto { position: absolute; left: 33%; top: 14%; width: 19%; max-width: 270px; aspect-ratio: 555 / 694; z-index: 1; border: 6px solid #f6f1eb; transform: rotate(-8deg); box-shadow: 0 20px 45px #0b1c3055; }
+.spotlightPhoto img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1000px) { .spotlightPhoto, .collageOrbit { display: none; } }

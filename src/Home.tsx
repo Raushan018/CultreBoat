@@ -179,7 +179,29 @@ export default function Home() {
   useEffect(() => {
     const root = gallery.current;
     if (!root) return;
-    let drag: { motion: NonNullable<ReturnType<typeof columnMotion>>; pointerId: number; y: number } | undefined;
+    type Motion = NonNullable<ReturnType<typeof columnMotion>>;
+    let drag: {
+      motion: Motion;
+      pointerId: number;
+      y: number;
+      lastMove: number;
+      velocity: number;
+      mobileTouch: boolean;
+    } | undefined;
+    let glideFrame = 0;
+
+    function glide(motion: Motion, velocity: number) {
+      let previous = performance.now();
+      function advance(now: number) {
+        const elapsed = Math.max(0, now - previous);
+        const decay = Math.exp(-elapsed / 160);
+        motion.scrollBy(velocity * 160 * (1 - decay));
+        velocity *= decay;
+        previous = now;
+        if (Math.abs(velocity) > 0.05) glideFrame = requestAnimationFrame(advance);
+      }
+      glideFrame = requestAnimationFrame(advance);
+    }
 
     function scrollImages(event: WheelEvent) {
       if (event.ctrlKey || !event.deltaY) return;
@@ -195,18 +217,33 @@ export default function Home() {
       if (event.pointerType === "mouse" || !event.isPrimary || drag) return;
       const motion = columnMotion(event.target);
       if (!motion) return;
+      cancelAnimationFrame(glideFrame);
       motion.column.setPointerCapture(event.pointerId);
       motion.animation.pause();
-      drag = { motion, pointerId: event.pointerId, y: event.clientY };
+      drag = {
+        motion, pointerId: event.pointerId, y: event.clientY,
+        lastMove: event.timeStamp, velocity: 0,
+        mobileTouch: event.pointerType === "touch" && window.matchMedia("(max-width: 760px)").matches,
+      };
     }
     function moveDrag(event: PointerEvent) {
       if (!drag || event.pointerId !== drag.pointerId) return;
-      drag.motion.scrollBy(drag.y - event.clientY);
+      const distance = (drag.y - event.clientY) * (drag.mobileTouch ? 1.6 : 1);
+      drag.motion.scrollBy(distance);
+      if (drag.mobileTouch) {
+        const elapsed = Math.max(1, event.timeStamp - drag.lastMove);
+        const speed = Math.max(-3, Math.min(3, distance / elapsed));
+        drag.velocity += (speed - drag.velocity) * (1 - Math.exp(-elapsed / 24));
+        drag.lastMove = event.timeStamp;
+      }
       drag.y = event.clientY;
     }
     function endDrag(event: PointerEvent) {
       if (!drag || event.pointerId !== drag.pointerId) return;
       if (drag.motion.animation.playState !== "idle") drag.motion.animation.play();
+      if (drag.mobileTouch && event.type === "pointerup" && event.timeStamp - drag.lastMove < 80 && Math.abs(drag.velocity) > 0.1) {
+        glide(drag.motion, drag.velocity);
+      }
       drag = undefined;
     }
 
@@ -217,6 +254,7 @@ export default function Home() {
     root.addEventListener("pointercancel", endDrag);
     root.addEventListener("lostpointercapture", endDrag);
     return () => {
+      cancelAnimationFrame(glideFrame);
       root.removeEventListener("wheel", scrollImages);
       root.removeEventListener("pointerdown", startDrag);
       root.removeEventListener("pointermove", moveDrag);

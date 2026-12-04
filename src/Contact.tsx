@@ -5,12 +5,17 @@ import { submitEnquiry, type Enquiry } from "./contactAdapter";
 import s from "./site.module.css";
 import c from "./contact.module.css";
 const studioContact = "https://www.cultreboat.in/contact";
+const contactLinks = [
+  ...about.socials,
+  ...(site.email ? [{ label: site.email, url: "mailto:" + site.email }] : []),
+];
 
 export default function Contact() {
   const [params] = useSearchParams();
   const [data, set] = useState<Enquiry>({
     name: "",
     email: "",
+    phone: "",
     company: "",
     service: services.find((v) => v.id === params.get("service"))?.id || "",
     description: "",
@@ -33,6 +38,10 @@ export default function Contact() {
       !(form.elements.namedItem("email") as HTMLInputElement).validity.valid
     )
       next.email = "Enter a valid email address.";
+    const phone = data.phone.trim();
+    const digits = phone.replace(/\D/g, "");
+    if (!/^\+?[\d\s().-]+$/.test(phone) || digits.length < 7 || digits.length > 15)
+      next.phone = "Enter a valid contact number.";
     if (!data.description.trim())
       next.description = "Tell us a little about your project.";
     setErrors(next);
@@ -71,7 +80,7 @@ export default function Contact() {
     ) => update(k, e.target.value),
   });
   const brief = [
-    data.name.trim(), data.email.trim(), data.company.trim(),
+    data.name.trim(), data.email.trim(), data.phone.trim(), data.company.trim(),
     services.find(service => service.id === data.service)?.title,
     "", data.description.trim(),
   ].filter(line => line !== undefined).join("\n");
@@ -80,48 +89,34 @@ export default function Contact() {
       <img className={c.sketch} src="/images/contact-gown-sketch.png"
         alt="Fashion sketch of a woman in a ruffled gown" width="1020" height="1542" />
       <form className={c.form} noValidate onSubmit={submit} aria-labelledby="brief-title">
-        <p className={s.kicker}>A new idea. A new conversation.</p>
-        <h1 id="brief-title">Your project<br /><em>brief.</em></h1>
-        <p className={c.intro}>
-          {site.endpoint ? "Tell us what you're planning and where you could use a hand." :
-            "Prepare a brief here, then copy it into the studio's enquiry form."}
-        </p>
+        <h1 id="brief-title" className={c.screenReaderTitle}>Contact the studio</h1>
         <fieldset disabled={status === "loading"}>
           <div className={c.grid}>
           {(
-            ["name", "email", "company", "service", "description"] as const
+            ["name", "email", "phone", "description"] as const
           ).map((k) => (
             <div className={c.field} key={k}>
               <label htmlFor={k}>
                 {
                   {
                     name: "Name",
-                    email: "Email",
-                    company: "Company (optional)",
-                    service: "Service interest (optional)",
-                    description: "Project description",
+                    email: "Email ID",
+                    phone: "Contact number",
+                    description: "Describe your project",
                   }[k]
                 }
               </label>
               {k === "description" ? (
-                <textarea {...attrs(k)} required rows={4} placeholder="What are you making, who is it for, and when do you need it?" />
-              ) : k === "service" ? (
-                <select {...attrs(k)}>
-                  <option value="">Select a service</option>
-                  {services.map((v) => (
-                    <option value={v.id} key={v.id}>
-                      {v.title}
-                    </option>
-                  ))}
-                </select>
+                <textarea {...attrs(k)} required rows={6} placeholder="Tell us about your brand, what you need." />
               ) : (
                 <input
                   {...attrs(k)}
-                  type={k === "email" ? "email" : "text"}
+                  type={k === "email" ? "email" : k === "phone" ? "tel" : "text"}
+                  placeholder={{ name: "Your full name", email: "you@example.com", phone: "+91 98765 43210" }[k]}
                   autoComplete={
-                    { name: "name", company: "organization", email: "email" }[k]
+                    { name: "name", phone: "tel", email: "email" }[k]
                   }
-                  required={k !== "company"}
+                  required
                 />
               )}
               {errors[k] && <small id={k + "-error"}>{errors[k]}</small>}
@@ -131,9 +126,7 @@ export default function Contact() {
           <button disabled={status === "sent"} className={`${s.darkBtn} ${c.action}`}>
             {status === "loading"
               ? "Sending…"
-              : site.endpoint
-                ? "Send enquiry"
-                : "Prepare brief"}
+              : "Submit"}
           </button>
         </fieldset>
         <p className={c.status} role="status">
@@ -164,12 +157,19 @@ export default function Contact() {
           <p role="status">{copyMessage}</p>
         </div>}
         <nav className={c.links} aria-label="Contact the studio">
-            <a href={studioContact}>Contact Cultre Boat</a>
-            {about.socials.filter(link => link.label === "Instagram").map(link => (
-              <a key={link.url} href={link.url}>{link.label}</a>
-            ))}
-            {site.email && <a href={"mailto:" + site.email}>{site.email}</a>}
-          </nav>
+          <span className={c.studioLogo} role="img" aria-label="CultreBoat" />
+          {contactLinks.map(link => (
+            <a key={link.url} href={link.url}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                {link.label === "Facebook" && <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />}
+                {link.label === "Instagram" && <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".75" fill="currentColor" stroke="none" /></>}
+                {link.label === "LinkedIn" && <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></>}
+                {link.url.startsWith("mailto:") && <><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m2 6 10 7L22 6" /></>}
+              </svg>
+              <span>{link.label}</span>
+            </a>
+          ))}
+        </nav>
       </form>
     </section>
   );

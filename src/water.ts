@@ -111,7 +111,7 @@ export function startWater(canvas: HTMLCanvasElement, gallery: HTMLElement) {
         textures.set(key, texture);
         uploaded = true;
       } else gl.bindTexture(gl.TEXTURE_2D, texture);
-      const clip = image.parentElement!.getBoundingClientRect();
+      const clip = image.closest("figure")!.getBoundingClientRect();
       const x = Math.round((clip.left + 1 - area.left) * scale);
       const y = Math.round((area.bottom - clip.bottom + 1) * scale);
       gl.scissor(x, y, Math.max(0, Math.round((clip.width - 2) * scale)), Math.max(0, Math.round((clip.height - 2) * scale)));

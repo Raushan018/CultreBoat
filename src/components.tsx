@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Plus, Minus } from "lucide-react";
+import { Menu, Plus, Minus } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { projects, services, site, processSteps, type Project } from "./data";
 import { assets } from "./images";
@@ -23,7 +23,7 @@ export function Photo({
         role="img"
         aria-label={asset?.alt || "Editorial image"}
       >
-        Studio Current
+        CultreBoat
       </span>
     );
   const fullWidth = id === "fashion" ? 1122 : 1536;
@@ -73,15 +73,50 @@ const headerLinks = [
 ];
 export function SiteHeader({ home = false }: { home?: boolean }) {
   const { pathname, hash } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const panel = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const mobile = window.matchMedia("(max-width: 760px)");
+    function close() { setMenuOpen(false); }
+    function dismissOutside(event: Event) {
+      if (event.target instanceof Node && !panel.current?.contains(event.target)) close();
+    }
+    function dismissOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        close();
+        toggle.current?.focus();
+      }
+    }
+    mobile.addEventListener("change", close);
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
+    document.addEventListener("keydown", dismissOnEscape);
+    return () => {
+      mobile.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("focusin", dismissOutside);
+      document.removeEventListener("keydown", dismissOnEscape);
+    };
+  }, [menuOpen]);
+
   return (
     <header className={home ? `${s.navBackdrop} ${s.homeNavBackdrop}` : s.navBackdrop}>
-      <nav className={s.navigationPanel} aria-label="Primary">
-        <Link to="/" className={s.navigationBrand} aria-label="CultreBoat home">
-          <img src="/images/cultreboat-logo.png" alt="" width="2172" height="724" />
+      <nav ref={panel} className={s.navigationPanel} aria-label="Primary">
+        <Link to="/" className={s.navigationBrand} aria-label="CultreBoat home" onClick={() => setMenuOpen(false)}>
+          <img src="/video/LogoTyping-poster.png" alt="" width="980" height="340" />
         </Link>
-        <div className={s.navigationLinks}>
+        <button ref={toggle} className={s.navigationToggle} type="button"
+          aria-label="Navigation menu" aria-expanded={menuOpen} aria-controls="primary-links"
+          onClick={() => setMenuOpen(open => !open)}>
+          <Menu aria-hidden="true" />
+        </button>
+        <div id="primary-links" className={s.navigationLinks}>
         {headerLinks.map(([label, url]) => (
           <Link key={url} to={url} aria-current={pathname + hash === url ? "location" : undefined}
+            onClick={() => setMenuOpen(false)}
             onPointerMove={event => {
               const link = event.currentTarget;
               const bounds = link.getBoundingClientRect();

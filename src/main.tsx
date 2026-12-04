@@ -57,7 +57,7 @@ function App() {
       ],
       "/contact": [
         "Start a project",
-        "Prepare a project enquiry for Studio Current.",
+        "Prepare a project enquiry for CultreBoat.",
       ],
     };
     const [title, desc] = p
@@ -127,7 +127,7 @@ function App() {
           </Suspense>
         </PageTransition>
       </main>
-      {pathname !== "/" && !isPR && !isSocial && !isDesign && <SiteFooter />}
+      {pathname !== "/" && pathname !== "/about" && !isPR && !isSocial && !isDesign && <SiteFooter />}
     </>
   );
 }

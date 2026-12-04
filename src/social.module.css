@@ -16,7 +16,7 @@
 .listViewport { flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; overflow-anchor: none; scrollbar-width: thin; scrollbar-color: #ffffff45 transparent; }
 .brandList li { height: var(--row-height, 100px); }
 .brand { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 100%; height: 100%; min-height: 0; padding: 8px 30px; border: 0; background: transparent; }
-.brandName { position: relative; z-index: 2; font: 700 clamp(2rem, 3.8vw, 3.75rem)/.95 var(--display); text-transform: uppercase; letter-spacing: -.025em; color: #f5f3ef; transition: color .3s, transform .4s; overflow-wrap: anywhere; }
+.brandName { position: relative; z-index: 2; font: 400 clamp(2rem, 3.8vw, 3.75rem)/.95 var(--display); text-transform: uppercase; letter-spacing: -.025em; color: #f5f3ef; transition: color .3s, transform .4s; overflow-wrap: anywhere; }
 .brandCategory { font-size: .8125rem; text-transform: uppercase; letter-spacing: var(--label-tracking); color: #b9cad7; }
 .viewLabel { position: absolute; right: 0; bottom: 30px; font-size: 11px; letter-spacing: 1px; opacity: 0; transform: translateY(5px); transition: opacity .3s, transform .3s; }
 .hoverImages { position: absolute; z-index: 3; right: 7%; top: 50%; width: clamp(110px, 12vw, 190px); height: 78%; transform: translateY(-50%); pointer-events: none; }
@@ -51,6 +51,7 @@
 .projectCopy ul { margin: 8px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.9; }
 .projectNote { max-width: none; margin-top: 32px; padding-top: 20px; border-top: 1px solid #ffffff30; color: #c5d1da; font-size: 12px; }
 @media (max-width: 760px) {
+  .listViewport { order: -1; scroll-padding-top: var(--mobile-nav-clearance); }
   .filterBar { padding-top: 8px; }
   .brand { min-height: 0; padding: 6px 10px; }
   .brandName { font-size: clamp(1.625rem, 5.8vw, 2.5rem); }

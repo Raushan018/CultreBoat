@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { WaterSurface } from "./WaterSurface";
 import s from "./site.module.css";
 
@@ -150,15 +150,126 @@ const galleryColumns: GalleryColumn[] = [
   },
 ];
 
+function previewSrc(src: string, width: number) {
+  return src.replace("/home-gallery/", `/home-gallery/${width}/`);
+}
+
+function columnMotion(target: EventTarget | null) {
+  if (!(target instanceof Element)) return;
+  const column = target.closest<HTMLElement>("[data-gallery-column]");
+  const track = column?.querySelector<HTMLElement>("[data-gallery-track]");
+  const animation = track?.getAnimations()[0];
+  const duration = animation?.effect?.getComputedTiming().duration;
+  if (!column || !track || !animation || typeof duration !== "number" || duration <= 1) return;
+  const distance = track.getBoundingClientRect().height / 2;
+  if (!distance) return;
+  const direction = track.dataset.galleryTrack === "down" ? -1 : 1;
+  return {
+    column,
+    animation,
+    scrollBy(pixels: number) {
+      const time = Number(animation.currentTime) + pixels * direction * duration / distance;
+      animation.currentTime = ((time % duration) + duration) % duration;
+    },
+  };
+}
+
 export default function Home() {
   const gallery = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = gallery.current;
+    if (!root) return;
+    type Motion = NonNullable<ReturnType<typeof columnMotion>>;
+    let drag: {
+      motion: Motion;
+      pointerId: number;
+      y: number;
+      lastMove: number;
+      velocity: number;
+      mobileTouch: boolean;
+    } | undefined;
+    let glideFrame = 0;
+
+    function glide(motion: Motion, velocity: number) {
+      let previous = performance.now();
+      function advance(now: number) {
+        const elapsed = Math.max(0, now - previous);
+        const decay = Math.exp(-elapsed / 160);
+        motion.scrollBy(velocity * 160 * (1 - decay));
+        velocity *= decay;
+        previous = now;
+        if (Math.abs(velocity) > 0.05) glideFrame = requestAnimationFrame(advance);
+      }
+      glideFrame = requestAnimationFrame(advance);
+    }
+
+    function scrollImages(event: WheelEvent) {
+      if (event.ctrlKey || !event.deltaY) return;
+      const motion = columnMotion(event.target);
+      if (!motion) return;
+
+      event.preventDefault();
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? root!.clientHeight : 1;
+      motion.scrollBy(event.deltaY * unit);
+    }
+
+    function startDrag(event: PointerEvent) {
+      if (event.pointerType === "mouse" || !event.isPrimary || drag) return;
+      const motion = columnMotion(event.target);
+      if (!motion) return;
+      cancelAnimationFrame(glideFrame);
+      motion.column.setPointerCapture(event.pointerId);
+      motion.animation.pause();
+      drag = {
+        motion, pointerId: event.pointerId, y: event.clientY,
+        lastMove: event.timeStamp, velocity: 0,
+        mobileTouch: event.pointerType === "touch" && window.matchMedia("(max-width: 760px)").matches,
+      };
+    }
+    function moveDrag(event: PointerEvent) {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      const distance = (drag.y - event.clientY) * (drag.mobileTouch ? 1.6 : 1);
+      drag.motion.scrollBy(distance);
+      if (drag.mobileTouch) {
+        const elapsed = Math.max(1, event.timeStamp - drag.lastMove);
+        const speed = Math.max(-3, Math.min(3, distance / elapsed));
+        drag.velocity += (speed - drag.velocity) * (1 - Math.exp(-elapsed / 24));
+        drag.lastMove = event.timeStamp;
+      }
+      drag.y = event.clientY;
+    }
+    function endDrag(event: PointerEvent) {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      if (drag.motion.animation.playState !== "idle") drag.motion.animation.play();
+      if (drag.mobileTouch && event.type === "pointerup" && event.timeStamp - drag.lastMove < 80 && Math.abs(drag.velocity) > 0.1) {
+        glide(drag.motion, drag.velocity);
+      }
+      drag = undefined;
+    }
+
+    root.addEventListener("wheel", scrollImages, { passive: false });
+    root.addEventListener("pointerdown", startDrag);
+    root.addEventListener("pointermove", moveDrag);
+    root.addEventListener("pointerup", endDrag);
+    root.addEventListener("pointercancel", endDrag);
+    root.addEventListener("lostpointercapture", endDrag);
+    return () => {
+      cancelAnimationFrame(glideFrame);
+      root.removeEventListener("wheel", scrollImages);
+      root.removeEventListener("pointerdown", startDrag);
+      root.removeEventListener("pointermove", moveDrag);
+      root.removeEventListener("pointerup", endDrag);
+      root.removeEventListener("pointercancel", endDrag);
+      root.removeEventListener("lostpointercapture", endDrag);
+    };
+  }, []);
   return (
     <section
       className={s.galleryHome}
       aria-labelledby="galleryTitle"
     >
       <h1 id="galleryTitle" className={s.visuallyHidden}>
-        Studio Current fashion stories
+        CultreBoat fashion stories
       </h1>
       <div className={s.galleryStage}>
         <div className={s.galleryColumns} ref={gallery}>
@@ -169,7 +280,7 @@ export default function Home() {
               className={s.galleryColumn}
               data-gallery-column={column.direction}
               role="group"
-              aria-label={`Image column moving ${column.direction} with 10 photos`}
+              aria-label={`Fashion photo collection ${columnIndex + 1}`}
             >
               <div
                 className={s.galleryTrack}
@@ -183,18 +294,21 @@ export default function Home() {
                   >
                     {column.photos.map((photo, photoIndex) => (
                       <figure className={s.galleryImage} key={photo.src}>
-                        <img
-                          src={photo.src}
-                          alt={runIndex === 0 ? photo.alt : ""}
-                          data-gallery-image={photo.src}
-                          loading="eager"
-                          fetchPriority={
-                            runIndex === 0 && photoIndex === 0
-                              ? "high"
-                              : "auto"
-                          }
-                          decoding="async"
-                        />
+                        <picture>
+                          <source
+                            media="(max-width: 760px), (pointer: coarse)"
+                            srcSet={`${previewSrc(photo.src, 320)} 320w, ${previewSrc(photo.src, 640)} 640w`}
+                            sizes="32vw"
+                          />
+                          <img
+                            src={photo.src}
+                            alt={runIndex === 0 ? photo.alt : ""}
+                            data-gallery-image={photo.src}
+                            loading={runIndex === 0 && photoIndex === 0 ? "eager" : "lazy"}
+                            fetchPriority={runIndex === 0 && photoIndex === 0 ? "high" : "auto"}
+                            decoding="async"
+                          />
+                        </picture>
                       </figure>
                     ))}
                   </div>

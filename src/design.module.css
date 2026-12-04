@@ -61,7 +61,7 @@
 @media (min-width: 1600px) { .hero { min-height: 760px; } .collage { height: 620px; } }
 @media (max-width: 1000px) { .hero { grid-template-columns: 1fr 1fr; min-height: 610px; } .collage { height: 460px; } .stamp { width: 110px; height: 110px; } .collectionHeading { gap: 25px; } .collectionHeading > p { max-width: 30ch; } .cardMeta span { display: none; } }
 @media (max-width: 760px) {
-  .hero { display: flex; flex-direction: column; align-items: stretch; padding: 25px 6% 52px; gap: 30px; }
+  .hero { display: flex; flex-direction: column; align-items: stretch; padding: var(--mobile-nav-clearance) 6% 52px; gap: 30px; }
   .hero h1 { font-size: clamp(4rem, 15vw, 6.5rem); margin: 22px 0; }
   .collage { height: clamp(340px, 99vw, 550px); width: 100%; max-width: 550px; margin: 0 auto; }
   .collageFashion figcaption { font-size: clamp(2.2rem, 8vw, 4rem); }

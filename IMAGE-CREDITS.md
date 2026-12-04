@@ -1,4 +1,4 @@
-# Studio Current image credits
+# CultreBoat image credits
 
 ## About page
 

@@ -1,5 +1,5 @@
 export const site = {
-  name: "Studio Current",
+  name: "CultreBoat",
   origin:
     import.meta.env.VITE_SITE_ORIGIN ||
     "https://studio-current-fieldnotes.goodmockingbird32.chatgpt.site",

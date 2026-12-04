@@ -7,7 +7,7 @@ export function WaterSurface({ gallery }: { gallery: RefObject<HTMLElement | nul
     const canvas = surface.current;
     const root = gallery.current;
     if (!canvas || !root) return;
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const skipWater = matchMedia("(prefers-reduced-motion: reduce), (max-width: 760px), (pointer: coarse)");
     let revision = 0;
     let stop: (() => void) | undefined;
     function reset() {
@@ -17,7 +17,7 @@ export function WaterSurface({ gallery }: { gallery: RefObject<HTMLElement | nul
     }
     function refresh() {
       reset();
-      if (motion.matches) return;
+      if (skipWater.matches) return;
       const current = revision;
       void import("./water").then(({ startWater }) => {
         if (current === revision) stop = startWater(canvas!, root!);
@@ -28,12 +28,12 @@ export function WaterSurface({ gallery }: { gallery: RefObject<HTMLElement | nul
       reset();
     }
     refresh();
-    motion.addEventListener("change", refresh);
+    skipWater.addEventListener("change", refresh);
     canvas.addEventListener("webglcontextlost", lost);
     canvas.addEventListener("webglcontextrestored", refresh);
     return () => {
       reset();
-      motion.removeEventListener("change", refresh);
+      skipWater.removeEventListener("change", refresh);
       canvas.removeEventListener("webglcontextlost", lost);
       canvas.removeEventListener("webglcontextrestored", refresh);
     };

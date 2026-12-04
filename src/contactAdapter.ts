@@ -2,6 +2,7 @@ import { site } from "./data";
 export interface Enquiry {
   name: string;
   email: string;
+  phone: string;
   company: string;
   service: string;
   description: string;

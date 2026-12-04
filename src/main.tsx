@@ -127,7 +127,7 @@ function App() {
           </Suspense>
         </PageTransition>
       </main>
-      {pathname !== "/" && !isPR && !isSocial && !isDesign && <SiteFooter />}
+      {pathname !== "/" && pathname !== "/about" && !isPR && !isSocial && !isDesign && <SiteFooter />}
     </>
   );
 }

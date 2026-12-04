@@ -24,22 +24,22 @@ try {
   await page.setViewportSize({width: 320, height: 700});
   await page.goto("http://127.0.0.1:4173/work/aftershift");
   await welcome.waitFor();
-  await welcome.getByText("Welcome", { exact: true }).waitFor();
-  await welcome.getByText("CultreBoat", { exact: true }).waitFor();
-  const [first, second] = await welcome.locator("span").evaluateAll(words =>
-    words.map(word => ({
-      x: word.getBoundingClientRect().x, y: word.getBoundingClientRect().y,
-      size: parseFloat(getComputedStyle(word).fontSize),
-      visible: getComputedStyle(word).visibility === "visible",
-    }))
-  );
-  assert.ok(first.visible && second.visible);
-  assert.ok(second.y > first.y && second.x > first.x && second.size < first.size);
+  assert.equal(await welcome.innerText(), "");
+  await welcome.locator("video").waitFor({state: "visible"});
+  await page.waitForFunction(() => document.querySelector("video")?.currentTime > 0);
+  assert.ok(await welcome.locator("video").evaluate(video => {
+    const bounds = video.getBoundingClientRect();
+    return Math.abs(bounds.x + bounds.width / 2 - innerWidth / 2) < 1
+      && Math.abs(bounds.y + bounds.height / 2 - innerHeight / 2) < 1;
+  }));
+  assert.ok(await welcome.locator("video").evaluate(video => video.muted && !video.paused));
   assert.ok(await welcome.evaluate(el => el.getBoundingClientRect().right <= innerWidth));
   assert.ok(await page.locator("main").evaluate(el => !!el.closest("[inert]")));
   await welcome.waitFor({state: "detached"});
   await page.reload();
   await welcome.waitFor();
+  await welcome.locator("video").waitFor({state: "visible"});
+  assert.ok(await welcome.locator("video").evaluate(video => video.currentTime < 1));
   await page.keyboard.press("Escape");
   await welcome.waitFor({state: "detached"});
   await page.locator("main").getByRole("link", {name: "All work", exact:true}).click();
@@ -108,12 +108,12 @@ try {
   await page.getByRole("heading", { name: "Table Theory." }).waitFor();
   await goto("/services#social");
   await page.getByRole("link", { name: "Enquire about Social" }).click();
-  assert.equal(await page.locator("#service").inputValue(), "social");
-  const submit = page.getByRole("button", { name: "Prepare brief" });
+  const submit = page.getByRole("button", { name: "Submit", exact: true });
   await submit.click();
-  assert.equal(await page.locator("[aria-invalid=true]").count(), 3);
+  assert.equal(await page.locator("[aria-invalid=true]").count(), 4);
   await page.getByLabel("Name", { exact: true }).fill("Studio visitor");
-  await page.getByLabel("Email", { exact: true }).fill("bad");
+  await page.getByLabel("Email ID", { exact: true }).fill("bad");
+  await page.getByLabel("Contact number", { exact: true }).fill("+91 98765 43210");
   await page.locator("textarea").fill("A new identity.");
   await submit.click();
   assert.equal(await page.locator("[aria-invalid=true]").count(), 1);

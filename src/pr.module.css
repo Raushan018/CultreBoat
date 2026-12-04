@@ -97,10 +97,10 @@
 }
 @media (max-width: 600px) {
   .portfolioHeading { min-height: 110px; padding: 26px 16px; }
-  .intro { padding: 16px 24px 0; }
+  .intro { padding: 0 24px; }
   .introTopline { align-items: start; font-size: 10px; letter-spacing: 1px; }
   .introTopline p:last-child { text-align: right; max-width: 130px; }
-  .introComposition { grid-template-columns: 1fr; gap: 42px; padding-top: 34px; }
+  .introComposition { grid-template-columns: 1fr; gap: 42px; padding-top: var(--mobile-nav-clearance); }
   .intro h1 { font-size: clamp(6rem, 24vw, 9rem); }
   .introText { margin-top: 24px; max-width: 38ch; }
   .introFootnote { margin-top: 24px; }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import "@fontsource/barlow-condensed/latin-400.css";
 import { socialBrands, socialCategories, dummySocialProject as project, type SocialBrand, type SocialCategory } from "./socialData";
 import s from "./social.module.css";
 

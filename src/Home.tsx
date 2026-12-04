@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { WaterSurface } from "./WaterSurface";
 import s from "./site.module.css";
 
@@ -152,6 +152,30 @@ const galleryColumns: GalleryColumn[] = [
 
 export default function Home() {
   const gallery = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = gallery.current;
+    if (!root) return;
+
+    function scrollImages(event: WheelEvent) {
+      if (event.ctrlKey || !event.deltaY || !(event.target instanceof Element)) return;
+      const track = event.target.closest("[data-gallery-column]")?.querySelector<HTMLElement>("[data-gallery-track]");
+      if (!track) return;
+      const animation = track.getAnimations()[0];
+      const duration = animation?.effect?.getComputedTiming().duration;
+      const distance = track.getBoundingClientRect().height / 2;
+      if (typeof duration !== "number" || duration <= 1 || !distance) return;
+
+      event.preventDefault();
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? root!.clientHeight : 1;
+      const direction = track.dataset.galleryTrack === "down" ? -1 : 1;
+      const offset = event.deltaY * unit * direction * duration / distance;
+      const time = Number(animation.currentTime) + offset;
+      animation.currentTime = ((time % duration) + duration) % duration;
+    }
+
+    root.addEventListener("wheel", scrollImages, { passive: false });
+    return () => root.removeEventListener("wheel", scrollImages);
+  }, []);
   return (
     <section
       className={s.galleryHome}

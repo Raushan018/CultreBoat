@@ -10,24 +10,21 @@ html:has(.screen) {
   background: var(--blue);
   color: #f8f7ef;
 }
-.greeting {
-  display: grid;
-  justify-items: start;
-  margin: 0;
-  font: 700 clamp(4rem, 12vw, 8rem)/.95 var(--display);
-  text-transform: uppercase;
-  letter-spacing: -.025em;
-  white-space: nowrap;
-}
-.greeting span {
+.logo {
+  position: relative;
+  width: min(21rem, 70vw);
+  aspect-ratio: 980 / 340;
   visibility: hidden;
-  padding-inline: .08em;
 }
-.signature {
-  justify-self: end;
-  margin-top: .14em;
-  font: italic 400 .5em/1 var(--accent);
-  text-transform: none;
-  letter-spacing: -.075em;
-  color: var(--coral);
+.logo img,
+.logo video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.logo video {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
 }

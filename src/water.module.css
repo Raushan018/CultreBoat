@@ -7,9 +7,9 @@
   pointer-events: none;
 }
 .surface:not([data-active]) {
-  background: radial-gradient(ellipse at 38% 25%, rgba(255, 251, 241, .065), transparent 48%);
+  background: radial-gradient(ellipse at 38% 25%, rgba(255, 251, 241, .08), transparent 48%);
   background-size: 155% 150%;
-  animation: reflection 17s ease-in-out infinite alternate;
+  animation: reflection 15s ease-in-out infinite alternate;
 }
 @keyframes reflection {
   to { background-position: 90% 65%; }

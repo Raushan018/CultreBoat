@@ -37,7 +37,11 @@
 .preview label { display: block; font-weight: 600; margin-bottom: 6px; }
 .copy { margin: 12px 16px 6px 0; padding: 8px 18px; min-height: 44px; border-radius: 99px; border: 1px solid currentColor; color: var(--ink); background: transparent; }
 @media (max-width: 760px) {
-  .page { grid-template-columns: minmax(0,1fr); gap: 28px; }
-  .sketch { height: clamp(190px, 54vw, 280px); }
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: var(--mobile-nav-clearance);
+    gap: 24px;
+  }
+  .sketch { height: clamp(210px, 58vw, 280px); }
 }
 @media (max-width: 500px) { .grid { grid-template-columns: 1fr; gap: 16px; } }

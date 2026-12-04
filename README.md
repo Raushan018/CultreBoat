@@ -9,7 +9,7 @@ Use Node 22.12+ and npm. From this directory, run `npm ci` and `npm run dev`. Ru
 ## Edit the studio
 
 - Edit the name, email, social links, team, process, projects and services in `src/data.ts`. Empty contact and team fields stay hidden. Add approved testimonials or logos only when real material becomes available.
-- The homepage is a fixed, full-viewport three-column image gallery with continuously moving columns. Its photos and alt text are in `src/Home.tsx`; optimized WebP images live in `public/images/home-gallery`. Image source credits are in IMAGE-CREDITS.md.
+- The homepage has three continuously scrolling photo columns. A vertical swipe moves the column where it starts. That column resumes automatic scrolling when you lift your finger. With reduced motion enabled, each column scrolls manually. Photos and alt text are in `src/Home.tsx`. Gallery originals live in `public/images/home-gallery`, with matching portrait WebPs in the `320` and `640` subfolders. Image source credits are in IMAGE-CREDITS.md.
 - Replace concept studies with approved work. Revise each brief, challenge, approach, gallery and deliverables together. All four demonstration projects are fictional.
 - Image descriptions and paths live in `src/images.ts`. Each full-size WebP has a 640px version. Match the existing dimensions or update the responsive descriptors in `Photo`. See IMAGE-CREDITS.md for original generated imagery.
 - Shared tokens and typography live in `src/global.css`; layout rules live in `src/site.module.css`. Fonts are bundled locally.

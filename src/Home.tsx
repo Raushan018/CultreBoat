@@ -150,31 +150,80 @@ const galleryColumns: GalleryColumn[] = [
   },
 ];
 
+function previewSrc(src: string, width: number) {
+  return src.replace("/home-gallery/", `/home-gallery/${width}/`);
+}
+
+function columnMotion(target: EventTarget | null) {
+  if (!(target instanceof Element)) return;
+  const column = target.closest<HTMLElement>("[data-gallery-column]");
+  const track = column?.querySelector<HTMLElement>("[data-gallery-track]");
+  const animation = track?.getAnimations()[0];
+  const duration = animation?.effect?.getComputedTiming().duration;
+  if (!column || !track || !animation || typeof duration !== "number" || duration <= 1) return;
+  const distance = track.getBoundingClientRect().height / 2;
+  if (!distance) return;
+  const direction = track.dataset.galleryTrack === "down" ? -1 : 1;
+  return {
+    column,
+    animation,
+    scrollBy(pixels: number) {
+      const time = Number(animation.currentTime) + pixels * direction * duration / distance;
+      animation.currentTime = ((time % duration) + duration) % duration;
+    },
+  };
+}
+
 export default function Home() {
   const gallery = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = gallery.current;
     if (!root) return;
+    let drag: { motion: NonNullable<ReturnType<typeof columnMotion>>; pointerId: number; y: number } | undefined;
 
     function scrollImages(event: WheelEvent) {
-      if (event.ctrlKey || !event.deltaY || !(event.target instanceof Element)) return;
-      const track = event.target.closest("[data-gallery-column]")?.querySelector<HTMLElement>("[data-gallery-track]");
-      if (!track) return;
-      const animation = track.getAnimations()[0];
-      const duration = animation?.effect?.getComputedTiming().duration;
-      const distance = track.getBoundingClientRect().height / 2;
-      if (typeof duration !== "number" || duration <= 1 || !distance) return;
+      if (event.ctrlKey || !event.deltaY) return;
+      const motion = columnMotion(event.target);
+      if (!motion) return;
 
       event.preventDefault();
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? root!.clientHeight : 1;
-      const direction = track.dataset.galleryTrack === "down" ? -1 : 1;
-      const offset = event.deltaY * unit * direction * duration / distance;
-      const time = Number(animation.currentTime) + offset;
-      animation.currentTime = ((time % duration) + duration) % duration;
+      motion.scrollBy(event.deltaY * unit);
+    }
+
+    function startDrag(event: PointerEvent) {
+      if (event.pointerType === "mouse" || !event.isPrimary || drag) return;
+      const motion = columnMotion(event.target);
+      if (!motion) return;
+      motion.column.setPointerCapture(event.pointerId);
+      motion.animation.pause();
+      drag = { motion, pointerId: event.pointerId, y: event.clientY };
+    }
+    function moveDrag(event: PointerEvent) {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      drag.motion.scrollBy(drag.y - event.clientY);
+      drag.y = event.clientY;
+    }
+    function endDrag(event: PointerEvent) {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      if (drag.motion.animation.playState !== "idle") drag.motion.animation.play();
+      drag = undefined;
     }
 
     root.addEventListener("wheel", scrollImages, { passive: false });
-    return () => root.removeEventListener("wheel", scrollImages);
+    root.addEventListener("pointerdown", startDrag);
+    root.addEventListener("pointermove", moveDrag);
+    root.addEventListener("pointerup", endDrag);
+    root.addEventListener("pointercancel", endDrag);
+    root.addEventListener("lostpointercapture", endDrag);
+    return () => {
+      root.removeEventListener("wheel", scrollImages);
+      root.removeEventListener("pointerdown", startDrag);
+      root.removeEventListener("pointermove", moveDrag);
+      root.removeEventListener("pointerup", endDrag);
+      root.removeEventListener("pointercancel", endDrag);
+      root.removeEventListener("lostpointercapture", endDrag);
+    };
   }, []);
   return (
     <section
@@ -193,7 +242,7 @@ export default function Home() {
               className={s.galleryColumn}
               data-gallery-column={column.direction}
               role="group"
-              aria-label={`Image column moving ${column.direction} with 10 photos`}
+              aria-label={`Fashion photo collection ${columnIndex + 1}`}
             >
               <div
                 className={s.galleryTrack}
@@ -207,18 +256,21 @@ export default function Home() {
                   >
                     {column.photos.map((photo, photoIndex) => (
                       <figure className={s.galleryImage} key={photo.src}>
-                        <img
-                          src={photo.src}
-                          alt={runIndex === 0 ? photo.alt : ""}
-                          data-gallery-image={photo.src}
-                          loading="eager"
-                          fetchPriority={
-                            runIndex === 0 && photoIndex === 0
-                              ? "high"
-                              : "auto"
-                          }
-                          decoding="async"
-                        />
+                        <picture>
+                          <source
+                            media="(max-width: 760px), (pointer: coarse)"
+                            srcSet={`${previewSrc(photo.src, 320)} 320w, ${previewSrc(photo.src, 640)} 640w`}
+                            sizes="32vw"
+                          />
+                          <img
+                            src={photo.src}
+                            alt={runIndex === 0 ? photo.alt : ""}
+                            data-gallery-image={photo.src}
+                            loading={runIndex === 0 && photoIndex === 0 ? "eager" : "lazy"}
+                            fetchPriority={runIndex === 0 && photoIndex === 0 ? "high" : "auto"}
+                            decoding="async"
+                          />
+                        </picture>
                       </figure>
                     ))}
                   </div>
